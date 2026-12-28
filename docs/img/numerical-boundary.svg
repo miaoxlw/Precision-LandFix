@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+<title id="title">Numerical boundary and safety margin</title>
+<desc id="desc">Conceptual placement; markers are not to scale</desc>
+<rect width="1200" height="470" fill="#ffffff"/>
+<text x="600" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#20242a">Numerical boundary and safety margin</text>
+<text x="600" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#68717c">Conceptual placement; markers are not to scale</text>
+<rect x="110" y="190" width="420" height="74" rx="12" fill="#e8f4ed"/>
+<rect x="530" y="190" width="560" height="74" rx="12" fill="#fbefef"/>
+<text x="320" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#256b49">Below threshold</text>
+<text x="810" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#a33b3b">May exceed threshold</text>
+<line x1="110" y1="277" x2="1090" y2="277" stroke="#49515a" stroke-width="3"/>
+<line x1="110" y1="267" x2="110" y2="287" stroke="#49515a" stroke-width="2"/>
+<line x1="1090" y1="267" x2="1090" y2="287" stroke="#49515a" stroke-width="2"/>
+<line x1="450" y1="162" x2="450" y2="307" stroke="#16865b" stroke-width="4"/>
+<circle cx="450" cy="277" r="9" fill="#16865b"/>
+<line x1="835" y1="140" x2="835" y2="307" stroke="#c18a25" stroke-width="4" stroke-dasharray="9 7"/>
+<circle cx="835" cy="277" r="9" fill="#c18a25"/>
+<line x1="900" y1="162" x2="900" y2="307" stroke="#bd4b4b" stroke-width="4"/>
+<circle cx="900" cy="277" r="9" fill="#bd4b4b"/>
+<text x="450" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16865b">Current Short</text>
+<text x="835" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a16c13">Theoretical estimate</text>
+<text x="900" y="337" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#bd4b4b">Sensitive scan region</text>
+<text x="450" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#20242a">0.490u</text>
+<text x="835" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#20242a">0.49365u</text>
+<text x="900" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#20242a">0.494u</text>
+<text x="600" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#68717c">Conceptual placement; markers are not to scale</text>
+</svg>

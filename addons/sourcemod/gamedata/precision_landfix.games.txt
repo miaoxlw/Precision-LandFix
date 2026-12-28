@@ -1,0 +1,29 @@
+"Games"
+{
+    "cstrike"
+    {
+        "Keys"
+        {
+            "IGameMovement" "GameMovement001"
+        }
+        "Signatures"
+        {
+            "CreateInterface"
+            {
+                "library" "server"
+                "linux" "@CreateInterface"
+            }
+        }
+        "Offsets"
+        {
+            "ProcessMovement"
+            {
+                "linux" "2"
+            }
+            "CheckJumpButton"
+            {
+                "linux" "30"
+            }
+        }
+    }
+}

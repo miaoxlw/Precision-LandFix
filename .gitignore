@@ -1,0 +1,25 @@
+# Local build and test artifacts
+*.log
+*.dmp
+*.core
+*.smx
+*.o
+*.so
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local credentials and packages
+.env
+.env.*
+*.pem
+*.key
+*.zip
+*.tar.gz
