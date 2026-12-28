@@ -24,10 +24,10 @@ The reference is the endpoint of a downward sweep of the player hull. That endpo
 Take upward as positive. For unobstructed flight between equal-height floors, let $h$ be the initial offset, $v$ the vertical speed used for the first displacement, $g$ the gravity and $\Delta t$ the duration of a step. After $n$ steps the model gives
 
 $$
-H(n)=h+n v\,\Delta t-\frac{n(n-1)}{2}\,g(\Delta t)^2
+H(n)=h+n v \Delta t-\frac{n(n-1)}{2} g(\Delta t)^2
 $$
 
-Check when the log samples vertical speed. Here $v$ is the vertical speed at successful takeoff, used for the first displacement. At 100 tick with gravity 800, a half-step of gravity reduces speed by $g\Delta t/2=4\,\mathrm{u/s}$. A later reading cannot be substituted directly.
+Check when the log samples vertical speed. Here $v$ is the vertical speed at successful takeoff, used for the first displacement. At 100 tick with gravity 800, a half-step of gravity reduces speed by $g\Delta t/2=4\thinspace\mathrm{u/s}$. A later reading cannot be substituted directly.
 
 ### Why is the landing threshold 1.96875u?
 
@@ -40,16 +40,16 @@ The disassembly and read-only data for the [supported server build](setup.md) co
 
 The two values serve different purposes. Geometry determines whether the probe reaches the floor. Clipping can affect where the player stops. For example, `IntersectRayWithBoxBrush` checks geometric intersection before adjusting the interval for tolerance. Adding that tolerance to the probe length would conflate the two operations.
 
-**Why subtract the gap?** Let $Z_f$ be the height of the collision plane and $Z_r$ the height of the player origin at rest. The level-ground model uses a gap of $\varepsilon=1/32\,\mathrm{u}$ and measures height from $Z_r$. Applying this model to PLF assumes that the downward hull trace ends at the same reference height on that floor.
+**Why subtract the gap?** Let $Z_f$ be the height of the collision plane and $Z_r$ the height of the player origin at rest. The level-ground model uses a gap of $\varepsilon=1/32\thinspace\mathrm{u}$ and measures height from $Z_r$. Applying this model to PLF assumes that the downward hull trace ends at the same reference height on that floor.
 
-For a downward probe of length $D=2\,\mathrm{u}$ starting at height $Z$, the geometric condition for reaching the plane is $Z-D\le Z_f$. The model measures $H=Z-Z_r$ from the reference. The distance to the collision plane therefore includes the gap as well.
+For a downward probe of length $D=2\thinspace\mathrm{u}$ starting at height $Z$, the geometric condition for reaching the plane is $Z-D\le Z_f$. The model measures $H=Z-Z_r$ from the reference. The distance to the collision plane therefore includes the gap as well.
 
 $$
 Z_r=Z_f+\varepsilon,\qquad H+\varepsilon\le D
 $$
 
 $$
-L=D-\varepsilon=2-\frac{1}{32}=1.96875\,\mathrm{u}
+L=D-\varepsilon=2-\frac{1}{32}=1.96875\thinspace\mathrm{u}
 $$
 
 For example, take a collision plane at 96u, a reference at 96.03125u and a player origin at 98u. A 2u probe just reaches the plane. The origin is 1.96875u above the reference. Subtracting 1/32u changes the origin of measurement while the probe length remains 2u.
@@ -79,7 +79,7 @@ $$
 h_{\mathrm{crit}}(n-1)<h\le h_{\mathrm{crit}}(n)
 $$
 
-Calculations below use the full first-step speed of 293.9933776855469 u/s. With $\Delta t=0.01\,\mathrm{s}$, $g=800\,\mathrm{u/s^2}$, $v\approx293.99338\,\mathrm{u/s}$ and the derived $L=1.96875\,\mathrm{u}$, we get $h_{\mathrm{crit}}(74)\approx0.49365\,\mathrm{u}$.
+Calculations below use the full first-step speed of 293.9933776855469 u/s. With $\Delta t=0.01\thinspace\mathrm{s}$, $g=800\thinspace\mathrm{u/s^2}$, $v\approx293.99338\thinspace\mathrm{u/s}$ and the derived $L=1.96875\thinspace\mathrm{u}$, we get $h_{\mathrm{crit}}(74)\approx0.49365\thinspace\mathrm{u}$.
 
 Short leaves a margin below that boundary for floating-point rounding. Long keeps the player above landing range at the end of step 74. The boundary depends on these assumptions and can change outside this model.
 
@@ -133,14 +133,14 @@ Run `python3 tools/scan.py` from the project root. It samples base heights from 
 Using the same parameters and `Long = 1.500u`, the end-of-step-74 height is:
 
 $$
-H(74)=1.500+1.47509949\approx2.97509949\,\mathrm{u}
+H(74)=1.500+1.47509949\approx2.97509949\thinspace\mathrm{u}
 $$
 
 It remains above the model threshold `L=1.96875u`. At the end of step 75:
 
 $$
 H(75)=1.500+75v\Delta t-\frac{75\times74}{2}g(\Delta t)^2
-\approx-0.00496674\,\mathrm{u}
+\approx-0.00496674\thinspace\mathrm{u}
 $$
 
 Thus, in this free-flight model, the player is still outside the landing range after step 74 and has crossed it by the end of step 75. The negative value is an **unconstrained theoretical position**; it does not mean that the player must penetrate the floor in actual gameplay.
@@ -149,7 +149,7 @@ Setting the step-75 free-flight endpoint exactly at the reference (`H(75)=0`) gi
 
 $$
 h_{75,0}=\frac{75\times74}{2}g(\Delta t)^2-75v\Delta t
-\approx1.50496674\,\mathrm{u}
+\approx1.50496674\thinspace\mathrm{u}
 $$
 
 Several takeoff offsets yield a landing on step 75. Long uses 1.500u, about 0.00497u below the value above, so the free-flight endpoint on step 75 lies close to the reference.
