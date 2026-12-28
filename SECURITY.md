@@ -4,7 +4,7 @@
 
 ## Supported release
 
-Version 1.0.0 is unreleased. Security reports about the current source code are welcome.
+Security reports affecting version 1.0.0 are welcome.
 
 ## Reporting a vulnerability
 

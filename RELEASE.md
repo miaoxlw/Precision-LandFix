@@ -8,8 +8,17 @@ Check landing points and boost zones on familiar routes before enabling the plug
 
 [Server setup](docs/setup.md) · [How it works](docs/physics.md)
 
-## Release status
+## Installation and upgrades
 
-Version 1.0.0 is unreleased. Before tagging the release or distributing a production binary, complete the third-party code provenance review, rebuild with SourcePawn in a clean environment and pass live server acceptance tests.
+Download either versioned ZIP or TAR.GZ asset. Both include source, the compiled plugin and configuration. GitHub's automatic source archives require a [local build](docs/build.md).
+
+Back up your configuration, stop timed runs and unload the previous plugin. Follow the [server guide](docs/setup.md) to verify compatibility and install. The installer preserves existing settings and stops if a gamedata file of the same name differs. Back it up and review the differences first. If old variable descriptions persist after a hot reload, restart the server during maintenance.
+
+The plugin installs into the disabled directory. Run these commands in the server console after each start.
+
+```text
+sm plugins load disabled/precision_landfix
+sm_plf_status
+```
 
 [简体中文](RELEASE.zh-CN.md)

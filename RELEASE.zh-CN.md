@@ -8,8 +8,17 @@ Precision LandFix 让 CS:S 服主为等高连跳选择统一的起跳节奏。�
 
 [安装与配置](docs/setup.zh-CN.md) · [连跳原理](docs/physics.zh-CN.md)
 
-## 发布状态
+## 安装与升级
 
-1.0.0 尚未发布。创建正式 Git 标签或分发生产二进制文件前，须完成第三方代码来源审计、干净环境下的 SourcePawn 重编译和真实服务器验收。
+下载带版本号的 ZIP 或 TAR.GZ 附件，两者都包含源码、已编译的插件和配置。GitHub 自动生成的源码包需[自行编译](docs/build.zh-CN.md)。
+
+备份原配置，停止计时并卸载旧版。按照[服主指南](docs/setup.zh-CN.md)核对服务端后安装。安装器保留已有配置，遇到内容不同的同名 gamedata 会停止。请先备份并核对差异。旧版热更新后若仍显示旧参数说明，可在维护时完整重启服务端。
+
+插件默认安装到 disabled 目录。每次启动后在服务端控制台执行以下命令。
+
+```text
+sm plugins load disabled/precision_landfix
+sm_plf_status
+```
 
 [English](RELEASE.md)

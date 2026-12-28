@@ -2,9 +2,9 @@
 
 All notable project changes are documented here.
 
-## [1.0.0] - Unreleased
+## [1.0.0]
 
-See the [release notes](RELEASE.md) for acceptance requirements.
+Initial release. See the [release notes](RELEASE.md) for installation and compatibility.
 
 - Adds configurable Short, Long and Off takeoff modes.
 - Adds Strict and Balanced static-world support policies.
